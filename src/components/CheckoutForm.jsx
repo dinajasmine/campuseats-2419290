@@ -17,9 +17,9 @@ function validate(values) {
 }
 
 // onPlaceOrder = a function from the parent, called when the form is valid
-function CheckoutForm({ onPlaceOrder }) {
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
       // State for the input values and the error messages
-  const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+  const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
   // One handler for all inputs. The input's "name" attribute matches a key in values.

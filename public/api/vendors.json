@@ -4,7 +4,7 @@
     "name": "D'Jasmine & Co.",
     "location": "IIUM Student Centre, Level 2",
     "openHours": "8:00 am - 12:00 am",
-    "isOpen": false,
+    "isOpen": true,
     "menu": [
       { 
         "id": "2419290-dj1", 
@@ -356,7 +356,7 @@
         "available": true 
       },
       { 
-        "id": "2419290-f3", 
+        "id": "2419290-f12", 
         "name": "Nasi Ayam Sambal Hijau", 
         "description": "Steamed rice served with chicken and spicy green sambal", 
         "price": 7.0, 
@@ -434,7 +434,7 @@
     "name": "Kafe Mahallah Ali",
     "location": "Mahallah Ali, Ground Floor",
     "openHours": "6:00 am - 1:00 am",
-    "isOpen": false,
+    "isOpen": true,
     "menu": [
       { 
         "id": "2419290-al1", 

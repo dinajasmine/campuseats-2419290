@@ -15,3 +15,15 @@ Answer each question in 1–3 sentences, in your own words.
 
 4. Name one benefit of splitting the UI into small components.
     = Small components are easier to read, fix and reuse. For example, I can use MenuItemCard many times for every menu item.
+
+
+# Week 6 reflection
+Answer in your own words (4–8 sentences each)
+1. Explain, step by step, what happens from the moment you click Place order until the new order appears on your Orders page. Name the functions in your own code that run, and say why you never call setOrders yourself.
+= 
+
+2. Why is orders a top-level collection, and why does each order copy vendorName and each item’s name and price instead of storing only IDs?
+= 
+
+3. Your personal feature: which Firestore path and fields hold its data, and which line of your code reads it? Paste that line.
+= 

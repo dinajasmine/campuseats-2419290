@@ -2,24 +2,25 @@ import { useEffect } from 'react'
 import { useAuth } from '../hooks/useAuth.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
-// Shows the last 5 searches of the signed-in user as quick buttons.
-// Saves a search automatically once the user stops typing.
+// shows last 5 searches of signed-in user as quick buttons
+// saves search automatically once the user stops typing
 function RecentSearches({ query, onPick }) {
   const { user } = useAuth()
-  const [saved, setSaved] = useLocalStorage(`ce-searches-${user?.uid ?? 'guest'}`, [])
+  const [saved, setSaved] = useLocalStorage(`ce-searches-${user?.uid ?? 'guest'}`, []) //store searches separately for each user
 
   useEffect(() => {
+    //clean search text
     const clean = query.trim()
-    if (!user || clean.length < 2) return            // guests and tiny words: no save
+    if (!user || clean.length < 2) return            
     const timer = setTimeout(() => {
-      if (saved[0]?.toLowerCase() === clean.toLowerCase()) return   // already newest
-      const others = saved.filter((s) => s.toLowerCase() !== clean.toLowerCase())
-      setSaved([clean, ...others].slice(0, 5))       // newest first, no duplicates, max 5
+      if (saved[0]?.toLowerCase() === clean.toLowerCase()) return   
+      const others = saved.filter((s) => s.toLowerCase() !== clean.toLowerCase()) 
+      setSaved([clean, ...others].slice(0, 5))       // add new search and keep only 5
     }, 1000)                                         // wait 1 second after typing stops
     return () => clearTimeout(timer)                 // typing again cancels the old timer
-  }, [query]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [query]) 
 
-  if (!user) return null // guests: nothing saved, nothing shown
+  if (!user) return null //hide recent searches from guest
 
   return (
     <p className="muted">
