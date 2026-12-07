@@ -1,30 +1,33 @@
 import { useParams, Link, useSearchParams } from 'react-router'
-import { useVendors } from '../hooks/useVendors.js'
+import { useVendor } from '../hooks/useVendor.js'
+import { useAuth } from '../hooks/useAuth.js'
 import MenuList from '../components/MenuList.jsx'
 import SearchBar from '../components/SearchBar.jsx'
-import { Loading, ErrorMessage } from '../components/Status.jsx'
 import RecentSearches from '../components/SearchBox.jsx'
-import { useAuth } from '../hooks/useAuth.js'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function VendorPage() {
-  // all hooks must go at the very top, before any early "return"
+  //get logged-in user and vendor id
   const { user } = useAuth()
-  const { id } = useParams() // get :id from the URL
-  const [searchParams, setSearchParams] = useSearchParams() // read/write ?q= in the URL
-  const { vendors, loading, error, reload } = useVendors()
-  // the search text is read from the URL (?q=...). If it's missing, use an empty string
+  const { id } = useParams()
+  //get search text from url
+  const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('q') ?? ''
+  //convert search text to lowercase and remove extra spaces
+  const word = query.trim().toLowerCase() //define word
+  //get vendor details and filtered menu
+  const { vendor, menu, loading, error } = useVendor(id, word) //use the word
 
-  // called whenever the user types in the search bar
+  //update search text in url
   function handleSearch(value) {
     setSearchParams(value ? { q: value } : {}, { replace: true })
   }
 
+  //show loading and error message
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
-
-  // find the vendor whose id matches the URL
-  const vendor = vendors.find((v) => v.id === id)
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+  
+  //show message if vendor does not exist
   if (!vendor) {
     return (
       <section>
@@ -33,22 +36,21 @@ function VendorPage() {
       </section>
     )
   }
+
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name })) //no JS filter
   
-  // Filter the menu using the search text.
-  const visibleItems = vendor.menu.filter((item) =>
-    item.name.toLowerCase().includes(query.toLowerCase())
-  )
 
   return (
     <section>
+      <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">Menu: {vendor.name}</h2>
       <p className="muted">{vendor.location} · Open: {vendor.openHours}</p>
       <SearchBar value={query} onChange={handleSearch} />
-      <RecentSearches key={user?.uid ?? 'guest'} query={query} onPick={handleSearch} />
-      {query && visibleItems.length === 0 ? (
-        <p className="muted">No items match “{query}”.</p>
+      <RecentSearches key={user?.uid ?? 'guest'} query={query} onPick={handleSearch} />  //show user's recent searches
+      {query && items.length === 0 ? (
+        <p className="muted">No items match “{query}”.</p> //show message if no matching items are found
       ) : (
-      <MenuList items={visibleItems} />
+        <MenuList items={items} />
       )}
     </section>
   )
