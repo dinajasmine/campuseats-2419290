@@ -8,9 +8,11 @@ export function useVendor(vendorId, word = '') {
   const [error, setError] = useState(null) //null = not found
 
   useEffect(() => {
+    //get vendor details and menu in real time
     const stopVendor = subscribeToVendor(vendorId, setVendor, (err) => setError(err.message))
     const stopMenu = subscribeToMenu(vendorId, word, setMenu, (err) => setError(err.message))
     return () => {
+      //stop when componenet is removed/updated
       stopVendor()
       stopMenu()
     }

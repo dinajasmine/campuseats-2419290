@@ -37,8 +37,11 @@ function VendorPage() {
     )
   }
 
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name })) //no JS filter
-  
+  const items = menu.map((item) => ({
+    ...item,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+  }))  
 
   return (
     <section>
@@ -46,7 +49,7 @@ function VendorPage() {
       <h2 className="section-title">Menu: {vendor.name}</h2>
       <p className="muted">{vendor.location} · Open: {vendor.openHours}</p>
       <SearchBar value={query} onChange={handleSearch} />
-      <RecentSearches key={user?.uid ?? 'guest'} query={query} onPick={handleSearch} />  //show user's recent searches
+      <RecentSearches key={user?.uid ?? 'guest'} query={query} onPick={handleSearch} />  
       {query && items.length === 0 ? (
         <p className="muted">No items match “{query}”.</p> //show message if no matching items are found
       ) : (

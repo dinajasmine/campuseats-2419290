@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth.js'
 
 function Header() {
   const { count } = useCart()   //total up items in cart directly from context (no need to pass props)
-  const { user, logout } = useAuth()
+  const { user, role, logout } = useAuth()
   const navigate = useNavigate()
 
   async function handleLogout(){
@@ -24,6 +24,9 @@ function Header() {
         <NavLink to="/cart" className="cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
+        {role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
+        {role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+        {role === 'student' && <NavLink to="/become-vendor">Sell food</NavLink>}
         {user ? (
           <>
             <span className="user-name">Hi, {user.displayName || user.email}</span>

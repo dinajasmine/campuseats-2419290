@@ -1,5 +1,6 @@
-import {collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
+import {collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, deleteDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { updateDoc } from 'firebase/firestore'
 
 export async function placeOrders(user, cart, details) {
   const byVendor = new Map()
@@ -17,6 +18,7 @@ export async function placeOrders(user, cart, details) {
       mahallah: details.mahallah,
       pickupTime: details.pickupTime,
       vendorId,
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
       vendorName: lines[0].item.vendorName,
       items: lines.map(({ item, qty }) => ({ itemId: item.id, name: item.name, price: item.price, qty })),
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
@@ -47,3 +49,12 @@ export function changePickupTime(orderId, pickupTime) {
 export function cancelOrder(orderId) {
   return deleteDoc(doc(db, 'orders', orderId))
 }
+
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
+
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+  return onSnapshot(q, (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))), onError)
+}
+
+export const updateOrderStatus = (orderId, status) => updateDoc(doc(db, 'orders', orderId), { status })
