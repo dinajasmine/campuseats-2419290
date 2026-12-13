@@ -1,16 +1,10 @@
 import { collection, doc, onSnapshot, query, where, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { makeKeywords } from '../features.js'
+
 
 //turn a list of Firestore documents into plain objects with their id
 const list = (s) => s.docs.map((d) => ({ id: d.id, ...d.data() }))
-
-//generate lowercase keywords for searching
-export function makeKeywords(name) {
-  return name
-    .toLowerCase()
-    .split(/\s+/)
-    .flatMap((w) => Array.from({ length: w.length }, (_, i) => w.slice(0, i + 1)))
-}
 
 //students only see approved stalls 
 export function subscribeToVendors(onData, onError) {
